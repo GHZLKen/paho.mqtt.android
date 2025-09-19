@@ -447,7 +447,7 @@ public class MqttAndroidClient extends BroadcastReceiver implements
 	private void registerReceiver(BroadcastReceiver receiver) {
 		IntentFilter filter = new IntentFilter();
 				filter.addAction(MqttServiceConstants.CALLBACK_TO_ACTIVITY);
-				LocalBroadcastManager.getInstance(myContext).registerReceiver(receiver, filter);
+				LocalBroadcastManager.getInstance(myContext).registerReceiver(receiver, filter，PendingIntent.FLAG_IMMUTABLE);
 				receiverRegistered = true;
 	}
 
@@ -1762,3 +1762,4 @@ public class MqttAndroidClient extends BroadcastReceiver implements
 		}
 	}
 }
+
